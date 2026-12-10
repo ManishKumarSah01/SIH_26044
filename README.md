@@ -41,7 +41,7 @@ npm run dev
 | Role | Email | Password | Primary Feature View |
 | :--- | :--- | :--- | :--- |
 | 👨‍🎓 **STUDENT** | `student@demo.com` | `password123` | Readiness gauge (68%), Skill Gap & AI 14-Day Roadmap, Job Applications |
-| 💼 **INDUSTRY** | `recruiter@demo.com` | `password123` | Recruiter Candidate Ranking (Rahul 92%, Priya 88%), Explainable Match |
+| 💼 **INDUSTRY** | `recruiter@demo.com` | `password123` | Recruiter Candidate Ranking (Manish 92%, Naman 88%), Explainable Match |
 | 👩‍🏫 **FACULTY** | `faculty@demo.com` | `password123` | Department Student Monitoring, Project Credential Verification |
 | 🏛️ **INSTITUTION ADMIN** | `admin@inst.com` | `password123` | Placement Analytics, Industry Skill Demand vs Curriculum Gap |
 | ⚡ **PLATFORM ADMIN** | `admin@platform.com` | `password123` | Platform global management & security audit |

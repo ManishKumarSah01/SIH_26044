@@ -6,7 +6,7 @@ const { successResponse } = require('../utils/response');
 exports.getInstitutionAnalytics = async (req, res, next) => {
   try {
     const data = {
-      institutionName: 'Indian Institute of Technology (BHU) Varanasi',
+      institutionName: 'Sagar Institute of Research & Technology - Excellence (SIRTE), Bhopal',
       totalStudentsCount: 1240,
       placedStudentsCount: 974,
       overallPlacementRate: 78.5,

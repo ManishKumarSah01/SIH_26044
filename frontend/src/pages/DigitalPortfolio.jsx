@@ -2,19 +2,17 @@ import React from 'react';
 import { useParams } from 'react-router-dom';
 import { Sparkles, ShieldCheck, Award, CheckCircle2, Github, Linkedin, ExternalLink, Mail, MapPin, GraduationCap } from 'lucide-react';
 
-export default function DigitalPortfolio() {
-  const { username } = useParams();
-
-  const student = {
-    name: 'Rahul Verma',
+const SIRTE_PORTFOLIOS = {
+  'manish-demo': {
+    name: 'Manish',
     title: 'Full Stack Software Engineer',
-    college: 'Indian Institute of Technology (BHU) Varanasi',
+    college: 'Sagar Institute of Research & Technology - Excellence (SIRTE), Bhopal',
     branch: 'Computer Science & Engineering',
     year: '3rd Year',
     cgpa: 8.9,
     readinessScore: 68,
     readinessTier: 'Job Ready',
-    bio: 'Passionate MERN full-stack developer and AI systems enthusiast building scalable microservices and high-performance React web applications.',
+    bio: 'Passionate MERN full-stack developer and AI systems enthusiast from SIRTE Bhopal building scalable microservices and high-performance React web applications.',
     skills: [
       { name: 'React.js', level: 'PROJECT_VERIFIED', prof: 90 },
       { name: 'Git', level: 'ASSESSMENT_VERIFIED', prof: 80 },
@@ -30,7 +28,87 @@ export default function DigitalPortfolio() {
         link: 'https://skillbridge-demo.vercel.app',
       },
     ],
-  };
+  },
+  'naman-demo': {
+    name: 'Naman',
+    title: 'Backend & Distributed Systems Developer',
+    college: 'Sagar Institute of Research & Technology - Excellence (SIRTE), Bhopal',
+    branch: 'Information Technology',
+    year: '3rd Year',
+    cgpa: 8.6,
+    readinessScore: 62,
+    readinessTier: 'Job Ready',
+    bio: 'SIRTE Bhopal IT undergraduate focused on distributed storage, Go microservices, and cloud-native container orchestration.',
+    skills: [
+      { name: 'Node.js', level: 'ASSESSMENT_VERIFIED', prof: 85 },
+      { name: 'Docker', level: 'PROJECT_VERIFIED', prof: 82 },
+      { name: 'Python', level: 'ASSESSMENT_VERIFIED', prof: 80 },
+      { name: 'MongoDB', level: 'SELF_DECLARED', prof: 70 },
+    ],
+    projects: [
+      {
+        title: 'Distributed Key-Value Database',
+        description: 'Fault-tolerant key-value store with Raft consensus and containerized deployment.',
+        tech: ['Go', 'Raft Consensus', 'Docker'],
+        link: 'https://kv-store.vercel.app',
+      },
+    ],
+  },
+  'pintu-demo': {
+    name: 'Pintu',
+    title: 'IoT & Full Stack Systems Engineer',
+    college: 'Sagar Institute of Research & Technology - Excellence (SIRTE), Bhopal',
+    branch: 'Electronics Engineering',
+    year: '4th Year',
+    cgpa: 8.1,
+    readinessScore: 78,
+    readinessTier: 'Highly Ready',
+    bio: 'SIRTE Bhopal final-year engineer building real-time IoT telemetry pipelines and React monitoring dashboards.',
+    skills: [
+      { name: 'C++', level: 'ASSESSMENT_VERIFIED', prof: 88 },
+      { name: 'Python', level: 'PROJECT_VERIFIED', prof: 82 },
+      { name: 'React.js', level: 'PROJECT_VERIFIED', prof: 78 },
+      { name: 'Embedded C', level: 'FACULTY_VERIFIED', prof: 85 },
+    ],
+    projects: [
+      {
+        title: 'IoT Smart Energy Monitoring System',
+        description: 'Real-time telemetry ingestion with MQTT brokers and live React power analytics dashboard.',
+        tech: ['C++', 'MQTT', 'ESP32', 'React.js'],
+        link: 'https://smart-energy-iot.vercel.app',
+      },
+    ],
+  },
+  'neeraj-demo': {
+    name: 'Neeraj',
+    title: 'Cloud & Full Stack Developer',
+    college: 'Sagar Institute of Research & Technology - Excellence (SIRTE), Bhopal',
+    branch: 'Computer Science & Engineering',
+    year: '3rd Year',
+    cgpa: 8.4,
+    readinessScore: 65,
+    readinessTier: 'Job Ready',
+    bio: 'SIRTE Bhopal CSE student specializing in JavaScript web platforms, REST APIs, and automated CI/CD workflows.',
+    skills: [
+      { name: 'JavaScript', level: 'ASSESSMENT_VERIFIED', prof: 84 },
+      { name: 'React.js', level: 'PROJECT_VERIFIED', prof: 80 },
+      { name: 'Git', level: 'ASSESSMENT_VERIFIED', prof: 82 },
+      { name: 'Node.js', level: 'SELF_DECLARED', prof: 68 },
+    ],
+    projects: [
+      {
+        title: 'Cloud CI/CD Deployment Pipeline',
+        description: 'Automated build, test, and container deployment pipeline for MERN microservices.',
+        tech: ['React.js', 'Node.js', 'Docker', 'GitHub Actions'],
+        link: 'https://cloud-pipeline-demo.vercel.app',
+      },
+    ],
+  },
+};
+
+export default function DigitalPortfolio() {
+  const { username } = useParams();
+  const student = SIRTE_PORTFOLIOS[username] || SIRTE_PORTFOLIOS['manish-demo'];
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 py-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto space-y-10">

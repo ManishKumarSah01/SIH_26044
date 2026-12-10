@@ -119,7 +119,7 @@ export default function Landing() {
             <span className="text-slate-600">→</span>
             <span className="bg-slate-800 text-indigo-300 px-3.5 py-2 rounded-lg border border-slate-700">4. Internship Application</span>
             <span className="text-slate-600">→</span>
-            <span className="bg-slate-800 text-indigo-300 px-3.5 py-2 rounded-lg border border-slate-700">5. Recruiter Candidate Ranking (Rahul 92%)</span>
+            <span className="bg-slate-800 text-indigo-300 px-3.5 py-2 rounded-lg border border-slate-700">5. Recruiter Candidate Ranking (Manish 92%)</span>
             <span className="text-slate-600">→</span>
             <span className="bg-slate-800 text-indigo-300 px-3.5 py-2 rounded-lg border border-slate-700">6. Curriculum Gap Analytics</span>
           </div>

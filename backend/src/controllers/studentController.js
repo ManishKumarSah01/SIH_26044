@@ -6,12 +6,12 @@ const { analyzeSkillGap } = require('../services/skillGapService');
 const { successResponse, errorResponse } = require('../utils/response');
 
 const DEFAULT_STUDENT_PROFILE = {
-  college: 'Indian Institute of Technology (BHU) Varanasi',
+  college: 'Sagar Institute of Research & Technology - Excellence (SIRTE), Bhopal',
   branch: 'Computer Science & Engineering',
   year: '3rd Year',
   cgpa: 8.9,
   careerGoal: 'Full Stack Software Engineer',
-  portfolioSlug: 'rahul-verma-demo',
+  portfolioSlug: 'manish-demo',
   skills: [
     { skillName: 'React.js', category: 'FRAMEWORK', proficiency: 90, verificationLevel: 'PROJECT_VERIFIED' },
     { skillName: 'Git', category: 'TOOLS', proficiency: 80, verificationLevel: 'ASSESSMENT_VERIFIED' },
@@ -38,6 +38,20 @@ const DEFAULT_STUDENT_PROFILE = {
   readinessTier: 'Job Ready',
   profileCompleteness: 85,
 };
+
+/**
+ * Fetch student profile from MongoDB when connected, or fall back to DEFAULT_STUDENT_PROFILE.
+ */
+const getStudentProfileOrFallback = async (userId) => {
+  if (mongoose.connection.readyState === 1 && userId && mongoose.Types.ObjectId.isValid(userId)) {
+    const profile = await StudentProfile.findOne({ userId });
+    if (profile) return profile;
+  }
+  return DEFAULT_STUDENT_PROFILE;
+};
+
+exports.DEFAULT_STUDENT_PROFILE = DEFAULT_STUDENT_PROFILE;
+exports.getStudentProfileOrFallback = getStudentProfileOrFallback;
 
 // @desc Get current student profile
 // @route GET /api/students/profile
@@ -170,15 +184,7 @@ exports.addSkill = async (req, res, next) => {
 // @access Private (Student / Faculty / Admin)
 exports.getReadiness = async (req, res, next) => {
   try {
-    const isDbConnected = mongoose.connection.readyState === 1;
-    let profile = null;
-
-    if (isDbConnected) {
-      profile = await StudentProfile.findOne({ userId: req.user._id });
-    }
-    if (!profile) {
-      profile = DEFAULT_STUDENT_PROFILE;
-    }
+    const profile = await getStudentProfileOrFallback(req.user._id);
 
     const readiness = calculateReadiness(profile);
     const skillGap = analyzeSkillGap(profile, profile?.careerGoal || 'Full Stack Software Engineer');

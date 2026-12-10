@@ -70,9 +70,12 @@ export default function InstitutionDashboard() {
   ];
 
   const userList = [
-    { id: 1, name: 'Rahul Verma', role: 'STUDENT', email: 'rahul.verma@student.edu', dept: 'CSE', status: 'ACTIVE' },
-    { id: 2, name: 'Dr. A. K. Sharma', role: 'FACULTY', email: 'faculty@demo.com', dept: 'CSE', status: 'VERIFIED' },
-    { id: 3, name: 'Sarah Jenkins', role: 'INDUSTRY', email: 'recruiter@demo.com', dept: 'NexGen Cloud', status: 'PARTNER' },
+    { id: 1, name: 'Manish', role: 'STUDENT', email: 'manish@student.edu', dept: 'CSE (SIRTE)', status: 'ACTIVE' },
+    { id: 2, name: 'Naman', role: 'STUDENT', email: 'naman@student.edu', dept: 'IT (SIRTE)', status: 'ACTIVE' },
+    { id: 3, name: 'Pintu', role: 'STUDENT', email: 'pintu@student.edu', dept: 'ECE (SIRTE)', status: 'ACTIVE' },
+    { id: 4, name: 'Neeraj', role: 'STUDENT', email: 'neeraj@student.edu', dept: 'CSE (SIRTE)', status: 'ACTIVE' },
+    { id: 5, name: 'Dr. A. K. Sharma', role: 'FACULTY', email: 'faculty@demo.com', dept: 'CSE', status: 'VERIFIED' },
+    { id: 6, name: 'Sarah Jenkins', role: 'INDUSTRY', email: 'recruiter@demo.com', dept: 'NexGen Cloud', status: 'PARTNER' },
   ];
 
   return (
@@ -85,7 +88,7 @@ export default function InstitutionDashboard() {
             <span>Institutional Placement Analytics & Curriculum Engine</span>
           </div>
           <h1 className="text-3xl font-extrabold text-white tracking-tight">
-            {isOverview && (data?.institutionName || 'Indian Institute of Technology (BHU) Varanasi')}
+            {isOverview && (data?.institutionName || 'Sagar Institute of Research & Technology - Excellence (SIRTE), Bhopal')}
             {isPlacement && 'Institutional Placement Performance & Department Trends'}
             {isCurriculum && 'AI-Powered Curriculum Skill Gap Engine'}
             {isDemand && 'Q3 2026 Live Industry Skill Demand Index'}

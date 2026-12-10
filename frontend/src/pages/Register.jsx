@@ -8,7 +8,7 @@ export default function Register() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [college, setCollege] = useState('IIT (BHU) Varanasi');
+  const [college, setCollege] = useState('SIRTE, Bhopal');
   const [branch, setBranch] = useState('Computer Science & Engineering');
   const [year, setYear] = useState('3rd Year');
   const [cgpa, setCgpa] = useState('8.5');
@@ -101,7 +101,7 @@ export default function Register() {
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Rahul Verma"
+                  placeholder="Manish"
                   className="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500"
                 />
               </div>
@@ -113,7 +113,7 @@ export default function Register() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="rahul@example.com"
+                  placeholder="manish@example.com"
                   className="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500"
                 />
               </div>

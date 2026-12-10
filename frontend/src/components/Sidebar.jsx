@@ -32,7 +32,7 @@ export default function Sidebar() {
     { name: 'AI Resume Analyzer', path: '/dashboard/resume-analyzer', icon: FileText },
     { name: 'Jobs & Internships', path: '/dashboard/jobs', icon: Briefcase },
     { name: 'Applications', path: '/dashboard/applications', icon: Send },
-    { name: 'Digital Portfolio', path: `/student/${user?.name ? user.name.toLowerCase().replace(/[^a-z0-9]/g, '-') + '-demo' : 'rahul-verma-demo'}`, icon: UserCheck },
+    { name: 'Digital Portfolio', path: `/student/${user?.name ? user.name.toLowerCase().replace(/[^a-z0-9]/g, '-') + '-demo' : 'manish-demo'}`, icon: UserCheck },
   ];
 
   const industryLinks = [

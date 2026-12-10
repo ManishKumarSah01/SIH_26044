@@ -18,7 +18,7 @@ const studentProfileSchema = new mongoose.Schema(
     },
     college: {
       type: String,
-      default: 'Indian Institute of Technology (BHU) Varanasi',
+      default: 'Sagar Institute of Research & Technology - Excellence (SIRTE), Bhopal',
     },
     institutionId: {
       type: mongoose.Schema.Types.ObjectId,

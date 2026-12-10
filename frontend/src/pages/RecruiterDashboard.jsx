@@ -59,9 +59,9 @@ export default function RecruiterDashboard() {
       description: 'Build a high-throughput, fault-tolerant key-value store using Raft consensus and Node.js.',
       submissions: [
         {
-          teamName: 'IIT BHU Team Alpha (Rahul Verma & Priya Sharma)',
+          teamName: 'SIRTE Team Alpha (Manish & Naman)',
           projectTitle: 'SkillBridge Micro-SaaS Platform',
-          repoUrl: 'https://github.com/rahulverma/skillbridge-ai',
+          repoUrl: 'https://github.com/manish/skillbridge-ai',
           liveUrl: 'https://skillbridge-demo.vercel.app',
           score: 94,
         },
@@ -302,8 +302,8 @@ export default function RecruiterDashboard() {
                         #{idx + 1}
                       </div>
                       <div>
-                        <h4 className="font-bold text-white text-sm">{cand.studentName || 'Rahul Verma'}</h4>
-                        <p className="text-xs text-slate-400">{cand.college || 'IIT (BHU) Varanasi'} • CGPA {cand.cgpa || 8.9}</p>
+                        <h4 className="font-bold text-white text-sm">{cand.studentName || 'Manish'}</h4>
+                        <p className="text-xs text-slate-400">{cand.college || 'SIRTE, Bhopal'} • CGPA {cand.cgpa || 8.9}</p>
                       </div>
                     </div>
 
@@ -417,9 +417,9 @@ export default function RecruiterDashboard() {
                       #{idx + 1}
                     </div>
                     <div>
-                      <h4 className="font-bold text-white text-base">{cand.studentName || cand.studentId?.name || 'Rahul Verma'}</h4>
+                      <h4 className="font-bold text-white text-base">{cand.studentName || cand.studentId?.name || 'Manish'}</h4>
                       <p className="text-xs text-slate-400">
-                        {cand.college || 'IIT (BHU) Varanasi'} • CGPA {cand.cgpa || 8.9}
+                        {cand.college || 'SIRTE, Bhopal'} • CGPA {cand.cgpa || 8.9}
                       </p>
                       <div className="flex gap-2 mt-1.5">
                         <span className="text-[10px] font-mono text-purple-300 bg-purple-500/15 border border-purple-500/30 px-2 py-0.5 rounded font-semibold">
@@ -443,7 +443,7 @@ export default function RecruiterDashboard() {
                 <div className="space-y-6">
                   <div className="border-b border-slate-800 pb-4">
                     <span className="text-[10px] font-mono text-purple-400 uppercase">Applicant Details</span>
-                    <h3 className="text-xl font-extrabold text-white mt-1">{selectedCandidate.studentName || 'Rahul Verma'}</h3>
+                    <h3 className="text-xl font-extrabold text-white mt-1">{selectedCandidate.studentName || 'Manish'}</h3>
                     <p className="text-xs text-slate-400 mt-1">{selectedCandidate.branch || 'Computer Science & Engineering'}</p>
                   </div>
 

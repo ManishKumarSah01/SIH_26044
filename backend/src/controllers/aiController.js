@@ -1,7 +1,7 @@
-const StudentProfile = require('../models/StudentProfile');
+const { getStudentProfileOrFallback } = require('./studentController');
 const { generateCareerRoadmapAI, analyzeResumeAI } = require('../services/aiService');
 const { analyzeSkillGap } = require('../services/skillGapService');
-const { successResponse, errorResponse } = require('../utils/response');
+const { successResponse } = require('../utils/response');
 
 exports.analyzeResume = async (req, res, next) => {
   try {
@@ -14,7 +14,7 @@ exports.analyzeResume = async (req, res, next) => {
 
 exports.getSkillGapAI = async (req, res, next) => {
   try {
-    const profile = await StudentProfile.findOne({ userId: req.user._id });
+    const profile = await getStudentProfileOrFallback(req.user?._id);
     const targetRole = req.body.targetRole || profile?.careerGoal || 'Full Stack Software Engineer';
     const skillGap = analyzeSkillGap(profile, targetRole);
 
@@ -26,7 +26,7 @@ exports.getSkillGapAI = async (req, res, next) => {
 
 exports.generateRoadmapAI = async (req, res, next) => {
   try {
-    const profile = await StudentProfile.findOne({ userId: req.user._id });
+    const profile = await getStudentProfileOrFallback(req.user?._id);
     const targetRole = req.body.targetRole || profile?.careerGoal || 'Full Stack Software Engineer';
     const skillGap = analyzeSkillGap(profile, targetRole);
 

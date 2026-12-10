@@ -33,7 +33,7 @@ const seedData = async () => {
     
     // 1. Student Demo User
     const studentUser = await User.create({
-      name: 'Rahul Verma',
+      name: 'Manish',
       email: 'student@demo.com',
       password: 'password123',
       role: 'STUDENT',
@@ -41,12 +41,12 @@ const seedData = async () => {
 
     await StudentProfile.create({
       userId: studentUser._id,
-      college: 'Indian Institute of Technology (BHU) Varanasi',
+      college: 'Sagar Institute of Research & Technology - Excellence (SIRTE), Bhopal',
       branch: 'Computer Science & Engineering',
       year: '3rd Year',
       cgpa: 8.9,
       careerGoal: 'Full Stack Software Engineer',
-      portfolioSlug: 'rahul-verma-demo',
+      portfolioSlug: 'manish-demo',
       skills: [
         { skillName: 'React.js', category: 'FRAMEWORK', proficiency: 90, verificationLevel: 'PROJECT_VERIFIED' },
         { skillName: 'Git', category: 'TOOLS', proficiency: 80, verificationLevel: 'ASSESSMENT_VERIFIED' },
@@ -103,7 +103,7 @@ const seedData = async () => {
 
     await FacultyProfile.create({
       userId: facultyUser._id,
-      institutionName: 'IIT (BHU) Varanasi',
+      institutionName: 'SIRTE, Bhopal',
       department: 'Computer Science & Engineering',
       designation: 'Professor & Head of Placement Committee',
     });
@@ -117,10 +117,10 @@ const seedData = async () => {
     });
 
     await Institution.create({
-      name: 'Indian Institute of Technology (BHU) Varanasi',
-      code: 'IITBHU-2026',
+      name: 'Sagar Institute of Research & Technology - Excellence (SIRTE), Bhopal',
+      code: 'SIRTE-2026',
       type: 'ENGINEERING_COLLEGE',
-      location: 'Varanasi, Uttar Pradesh',
+      location: 'Bhopal, Madhya Pradesh',
       adminUserId: instAdminUser._id,
       totalStudents: 1240,
       placementRate: 78.5,
@@ -179,7 +179,7 @@ const seedData = async () => {
         matchedSkills: ['React.js', 'Node.js', 'Git', 'MongoDB', 'REST API'],
         partialSkills: [],
         missingSkills: [],
-        explanation: 'Rahul matches 92% of job requirements. Verified skills cover 5 of 5 required competencies with top assessment scores.',
+        explanation: 'Manish matches 92% of job requirements. Verified skills cover 5 of 5 required competencies with top assessment scores.',
       },
     });
 

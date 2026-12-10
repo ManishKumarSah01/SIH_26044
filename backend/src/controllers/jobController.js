@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 const Job = require('../models/Job');
-const StudentProfile = require('../models/StudentProfile');
+const { getStudentProfileOrFallback } = require('./studentController');
 const { calculateJobMatch } = require('../services/matchingService');
 const { successResponse, errorResponse } = require('../utils/response');
 
@@ -116,22 +116,7 @@ exports.getJobs = async (req, res, next) => {
     // Compute dynamic match score if user is a logged-in student
     let studentProfile = null;
     if (req.user && req.user.role === 'STUDENT') {
-      if (isDbConnected) {
-        studentProfile = await StudentProfile.findOne({ userId: req.user._id });
-      }
-      if (!studentProfile) {
-        studentProfile = {
-          skills: [
-            { skillName: 'React.js', proficiency: 90 },
-            { skillName: 'Git', proficiency: 80 },
-            { skillName: 'JavaScript', proficiency: 88 },
-            { skillName: 'Node.js', proficiency: 60 },
-            { skillName: 'MongoDB', proficiency: 50 },
-            { skillName: 'REST API', proficiency: 40 },
-          ],
-          cgpa: 8.9,
-        };
-      }
+      studentProfile = await getStudentProfileOrFallback(req.user._id);
     }
 
     const jobsWithMatch = jobs.map((job) => {
@@ -176,19 +161,7 @@ exports.getJobById = async (req, res, next) => {
     const jobObj = job.toObject ? job.toObject() : { ...job };
 
     if (req.user && req.user.role === 'STUDENT') {
-      let studentProfile = null;
-      if (mongoose.connection.readyState === 1) {
-        studentProfile = await StudentProfile.findOne({ userId: req.user._id });
-      }
-      if (!studentProfile) {
-        studentProfile = {
-          skills: [
-            { skillName: 'React.js', proficiency: 90 },
-            { skillName: 'Git', proficiency: 80 },
-          ],
-          cgpa: 8.9,
-        };
-      }
+      const studentProfile = await getStudentProfileOrFallback(req.user._id);
       const matchResult = calculateJobMatch(studentProfile, jobObj);
       jobObj.matchScore = matchResult.overallScore;
       jobObj.matchDetails = matchResult;

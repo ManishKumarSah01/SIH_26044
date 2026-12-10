@@ -24,7 +24,7 @@ const generateToken = (user) => {
 
 // Demo Users for Memory Fallback Mode
 const DEMO_USERS = [
-  { id: 'usr_student_01', name: 'Rahul Verma', email: 'student@demo.com', role: 'STUDENT' },
+  { id: 'usr_student_01', name: 'Manish', email: 'student@demo.com', role: 'STUDENT' },
   { id: 'usr_recruiter_01', name: 'Sarah Jenkins', email: 'recruiter@demo.com', role: 'INDUSTRY' },
   { id: 'usr_faculty_01', name: 'Dr. A. K. Sharma', email: 'faculty@demo.com', role: 'FACULTY' },
   { id: 'usr_admin_inst_01', name: 'Academic Dean', email: 'admin@inst.com', role: 'INSTITUTION_ADMIN' },
@@ -58,7 +58,7 @@ exports.register = async (req, res, next) => {
         const slug = name.toLowerCase().replace(/[^a-z0-9]/g, '-') + '-' + Math.floor(1000 + Math.random() * 9000);
         await StudentProfile.create({
           userId: user._id,
-          college: college || 'IIT (BHU) Varanasi',
+          college: college || 'SIRTE, Bhopal',
           branch: branch || 'Computer Science & Engineering',
           careerGoal: careerGoal || 'Full Stack Software Engineer',
           portfolioSlug: slug,
@@ -171,7 +171,7 @@ exports.getMe = async (req, res, next) => {
       if (user.role === 'STUDENT') profile = await StudentProfile.findOne({ userId: user._id });
     } else {
       profile = {
-        college: 'Indian Institute of Technology (BHU) Varanasi',
+        college: 'Sagar Institute of Research & Technology - Excellence (SIRTE), Bhopal',
         branch: 'Computer Science & Engineering',
         readinessScore: 68,
         readinessTier: 'Job Ready',
@@ -200,12 +200,12 @@ exports.getMe = async (req, res, next) => {
       {
         user: {
           id: req.user?._id || 'usr_student_01',
-          name: req.user?.name || 'Rahul Verma',
+          name: req.user?.name || 'Manish',
           email: req.user?.email || 'student@demo.com',
           role: req.user?.role || 'STUDENT',
         },
         profile: {
-          college: 'Indian Institute of Technology (BHU) Varanasi',
+          college: 'Sagar Institute of Research & Technology - Excellence (SIRTE), Bhopal',
           branch: 'Computer Science & Engineering',
           readinessScore: 68,
           readinessTier: 'Job Ready',

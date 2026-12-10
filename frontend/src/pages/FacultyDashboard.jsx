@@ -50,8 +50,8 @@ export default function FacultyDashboard() {
   const students = [
     {
       id: 'st_01',
-      name: 'Rahul Verma',
-      email: 'rahul.verma@student.edu',
+      name: 'Manish',
+      email: 'manish@student.edu',
       branch: 'Computer Science & Engineering',
       year: '3rd Year',
       cgpa: 8.9,
@@ -60,14 +60,14 @@ export default function FacultyDashboard() {
       pendingProjects: [
         {
           title: 'SkillBridge Micro-SaaS Platform',
-          repoUrl: 'https://github.com/rahulverma/skillbridge-ai',
+          repoUrl: 'https://github.com/manish/skillbridge-ai',
           liveUrl: 'https://skillbridge-demo.vercel.app',
           techStack: ['React.js', 'Node.js', 'Express', 'MongoDB'],
           submittedAt: '2 days ago',
         },
         {
           title: 'Real-time Video Processing Service',
-          repoUrl: 'https://github.com/rahulverma/video-processor',
+          repoUrl: 'https://github.com/manish/video-processor',
           liveUrl: 'https://video-proc.vercel.app',
           techStack: ['Python', 'OpenCV', 'WebSockets'],
           submittedAt: '5 days ago',
@@ -77,8 +77,8 @@ export default function FacultyDashboard() {
     },
     {
       id: 'st_02',
-      name: 'Priya Sharma',
-      email: 'priya.sharma@student.edu',
+      name: 'Naman',
+      email: 'naman@student.edu',
       branch: 'Information Technology',
       year: '3rd Year',
       cgpa: 8.6,
@@ -87,7 +87,7 @@ export default function FacultyDashboard() {
       pendingProjects: [
         {
           title: 'Distributed Key-Value Database',
-          repoUrl: 'https://github.com/priyasharma/distributed-kv',
+          repoUrl: 'https://github.com/naman/distributed-kv',
           liveUrl: 'https://kv-store.vercel.app',
           techStack: ['Go', 'Raft Consensus', 'Docker'],
           submittedAt: '1 day ago',
@@ -97,8 +97,8 @@ export default function FacultyDashboard() {
     },
     {
       id: 'st_03',
-      name: 'Amit Patel',
-      email: 'amit.patel@student.edu',
+      name: 'Pintu',
+      email: 'pintu@student.edu',
       branch: 'Electronics Engineering',
       year: '4th Year',
       cgpa: 8.1,
@@ -107,7 +107,7 @@ export default function FacultyDashboard() {
       pendingProjects: [
         {
           title: 'IoT Smart Energy Monitoring System',
-          repoUrl: 'https://github.com/amitpatel/iot-energy-monitor',
+          repoUrl: 'https://github.com/pintu/iot-energy-monitor',
           liveUrl: 'https://smart-energy-iot.vercel.app',
           techStack: ['C++', 'MQTT', 'ESP32', 'React.js'],
           submittedAt: '3 days ago',
@@ -115,7 +115,29 @@ export default function FacultyDashboard() {
       ],
       skills: ['C++', 'Python', 'Embedded C', 'React.js'],
     },
+    {
+      id: 'st_04',
+      name: 'Neeraj',
+      email: 'neeraj@student.edu',
+      branch: 'Computer Science & Engineering',
+      year: '3rd Year',
+      cgpa: 8.4,
+      readinessScore: 65,
+      readinessTier: 'Job Ready',
+      pendingProjects: [
+        {
+          title: 'Cloud CI/CD Deployment Pipeline',
+          repoUrl: 'https://github.com/neeraj/cloud-devops-pipeline',
+          liveUrl: 'https://cloud-pipeline-demo.vercel.app',
+          techStack: ['React.js', 'Node.js', 'Docker', 'GitHub Actions'],
+          submittedAt: '4 days ago',
+        },
+      ],
+      skills: ['JavaScript', 'React.js', 'Git', 'Node.js', 'Docker'],
+    },
   ];
+
+  const totalPendingCount = students.reduce((sum, st) => sum + st.pendingProjects.length, 0) - verifiedProjects.length;
 
   const handleOpenVerifyModal = (student, project) => {
     setActiveVerificationTarget({ student, project });
@@ -135,7 +157,7 @@ export default function FacultyDashboard() {
 
   const handleAssignTeam = (challengeTitle) => {
     setAssignedTeams([...assignedTeams, challengeTitle]);
-    setVerifySuccess(`Assigned student team (Rahul Verma, Priya Sharma) to "${challengeTitle}"!`);
+    setVerifySuccess(`Assigned SIRTE student team (Manish, Naman, Pintu, Neeraj) to "${challengeTitle}"!`);
     setTimeout(() => setVerifySuccess(''), 4000);
   };
 
@@ -192,7 +214,7 @@ export default function FacultyDashboard() {
               isVerifications ? 'bg-emerald-600 text-white shadow-md' : 'text-slate-400 hover:text-white'
             }`}
           >
-            Verifications Queue ({4 - verifiedProjects.length})
+            Verifications Queue ({totalPendingCount})
           </Link>
           <Link
             to="/dashboard/collaboration"
@@ -230,7 +252,7 @@ export default function FacultyDashboard() {
                 <span>PENDING VERIFICATIONS</span>
                 <Clock className="w-4 h-4 text-amber-400" />
               </div>
-              <p className="text-3xl font-black text-amber-400 mt-1">{4 - verifiedProjects.length}</p>
+              <p className="text-3xl font-black text-amber-400 mt-1">{totalPendingCount}</p>
             </div>
 
             <div className="glass-card p-5 rounded-2xl border border-slate-800">
@@ -454,7 +476,7 @@ export default function FacultyDashboard() {
             <span className="text-xs text-emerald-300 font-semibold flex items-center gap-2">
               <ShieldCheck className="w-4 h-4" /> Review student capstone projects to issue official Faculty-Verified credentials on their skill tree.
             </span>
-            <span className="text-xs font-mono font-bold text-emerald-400">Queue: {4 - verifiedProjects.length} pending</span>
+            <span className="text-xs font-mono font-bold text-emerald-400">Queue: {totalPendingCount} pending</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -559,7 +581,7 @@ export default function FacultyDashboard() {
 
                   {isAssigned ? (
                     <div className="p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-xl text-emerald-400 text-xs font-bold text-center">
-                      ✓ Student Team Assigned (Rahul Verma, Priya Sharma)
+                      ✓ Student Team Assigned (Manish, Naman, Pintu, Neeraj)
                     </div>
                   ) : (
                     <button

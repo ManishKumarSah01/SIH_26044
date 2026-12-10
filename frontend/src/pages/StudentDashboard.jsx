@@ -68,13 +68,13 @@ export default function StudentDashboard() {
           <p className="text-slate-300 text-sm flex flex-wrap items-center gap-2">
             <span>Target Role: <strong className="text-indigo-300 font-semibold">{profile?.careerGoal || 'Full Stack Software Engineer'}</strong></span>
             <span className="text-slate-600">•</span>
-            <span className="text-slate-400">{profile?.college || 'IIT (BHU) Varanasi'} ({profile?.branch || 'CSE'})</span>
+            <span className="text-slate-400">{profile?.college || 'SIRTE, Bhopal'} ({profile?.branch || 'CSE'})</span>
           </p>
         </div>
 
         <div className="flex items-center gap-3 z-10">
           <Link
-            to={`/student/${user?.name ? user.name.toLowerCase().replace(/[^a-z0-9]/g, '-') + '-demo' : 'rahul-verma-demo'}`}
+            to={`/student/${user?.name ? user.name.toLowerCase().replace(/[^a-z0-9]/g, '-') + '-demo' : 'manish-demo'}`}
             className="glass-card hover:bg-slate-800/80 text-slate-200 border border-slate-700/80 px-4 py-2.5 rounded-xl font-medium text-xs transition-all flex items-center gap-2"
           >
             <Eye className="w-4 h-4 text-indigo-400" />

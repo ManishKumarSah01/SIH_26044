@@ -55,8 +55,8 @@ export default function Login() {
             >
               <GraduationCap className="w-4 h-4 text-indigo-400" />
               <div>
-                <p className="font-semibold text-slate-200">Rahul Verma</p>
-                <p className="text-[10px] text-slate-400">Student</p>
+                <p className="font-semibold text-slate-200">Manish</p>
+                <p className="text-[10px] text-slate-400">SIRTE Student</p>
               </div>
             </button>
 
